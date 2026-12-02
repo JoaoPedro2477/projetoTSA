@@ -5,4 +5,7 @@ Projeto TSA, João e Tomás
 João Santos e Tomás Andrónico
 
 ## Ideia do Projeto
-Ainda não existe
+Script de Diagnóstico do Computador
+
+Vamos criar um script em Bash para verificar algumas informações e aspetos
+importantes do computador.
