@@ -2,8 +2,8 @@
 
 echo "Scrip a funcionar"
 
-# Obter a memória RAM total e livre
-cat /proc/meminfo | grep MemTotal
-cat /proc/meminfo | grep MemFree
+#!/usr/bin/env bash
 
-
+# Mostrar a data e a hora atuais
+printf '\n=== Data e hora ===\n'
+date '+%d/%m/%Y %H:%M:%S'

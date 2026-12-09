@@ -1,0 +1,2 @@
+Para abrir o trabanho no Git Bash faz ( cd /c/Users/Tomas/Documents/Codex/2026-12-09/pe/outputs
+bash scrip1.sh )
