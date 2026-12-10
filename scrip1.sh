@@ -25,3 +25,21 @@ case "$OSTYPE" in
         uname -s
         ;;
 esac
+
+printf '\n=== Memória RAM ===\n'
+
+case "$OSTYPE" in
+    msys|cygwin)
+        powershell.exe -NoProfile -Command '
+            $os = Get-CimInstance Win32_OperatingSystem
+            "RAM total: {0:N2} GiB" -f ($os.TotalVisibleMemorySize / 1MB)
+            "RAM livre: {0:N2} GiB" -f ($os.FreePhysicalMemory / 1MB)
+        '
+        ;;
+    linux*)
+        awk '
+            /^MemTotal:/ { printf "RAM total: %.2f GiB\n", $2 / 1048576 }
+            /^MemFree:/  { printf "RAM livre: %.2f GiB\n", $2 / 1048576 }
+        ' /proc/meminfo
+        ;;
+esac
