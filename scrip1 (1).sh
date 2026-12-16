@@ -68,3 +68,19 @@ if command -v nvidia-smi >/dev/null 2>&1; then
 else
     echo "Não foi possível obter a temperatura da GPU."
 fi
+
+# Mostrar os endereços IP das interfaces de rede
+printf '\n=== Endereços IP ===\n'
+
+case "$OSTYPE" in
+    msys*|cygwin*)
+        powershell.exe -NoProfile -Command '
+            Get-NetIPAddress |
+                Format-Table InterfaceAlias, AddressFamily, IPAddress
+        '
+        ;;
+    linux*)
+        ip -br address show
+        ;;
+esac
+
