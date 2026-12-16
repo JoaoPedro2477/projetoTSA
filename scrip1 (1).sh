@@ -58,3 +58,13 @@ case "$OSTYPE" in
         lscpu
         ;;
 esac
+
+# Mostrar a temperatura da placa gráfica
+printf '\n=== Temperatura da placa gráfica ===\n'
+
+if command -v nvidia-smi >/dev/null 2>&1; then
+    temperatura=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits)
+    printf 'Temperatura da GPU: %s °C\n' "$temperatura"
+else
+    echo "Não foi possível obter a temperatura da GPU."
+fi
