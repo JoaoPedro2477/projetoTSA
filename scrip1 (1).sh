@@ -84,3 +84,27 @@ case "$OSTYPE" in
         ;;
 esac
 
+
+# Mostrar o estado das interfaces e as rotas de rede
+printf '\n=== Interfaces de rede ===\n'
+
+case "$OSTYPE" in
+    msys*|cygwin*)
+        powershell.exe -NoProfile -Command '
+            Get-NetAdapter | Format-Table Name, Status, LinkSpeed
+
+            Write-Output "=== Rotas IPv4 e IPv6 ==="
+            Get-NetRoute |
+                Format-Table InterfaceAlias, DestinationPrefix, NextHop
+        '
+        ;;
+    linux*)
+        ip -br link show
+
+        printf '\n=== Rotas IPv4 ===\n'
+        ip -4 route show
+
+        printf '\n=== Rotas IPv6 ===\n'
+        ip -6 route show
+        ;;
+esac
