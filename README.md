@@ -13,7 +13,8 @@ Vamos criar um script em Bash para **verificar algumas informações** e aspetos
 - Memória RAM
 - Processador
 - Endereço IP
-- Rede(s)
+- Interfaces de rede e rotas
+- Temperatura da placa gráfica
 
 Os *detalhes* ainda estão por apurar, serão adiantados à medida que o projeto evolui  
   
